@@ -1,3 +1,10 @@
+## Tac Map Overlay for Mac - v0.2.1
+
+**The tac map has a new address: map.jsocbrm5.com**
+- The tablet now opens the new address directly. Before, it went through the old one first, which could take up to a minute to wake up.
+- Anyone still on an old address is moved over by itself, and a saved room link keeps its room. A map address you set yourself is left alone.
+- Your settings stay as they are. You only have to enter the site code once more.
+
 ## Tac Map Overlay for Mac - v0.2.0 (big update: the Mac app now has what the Windows app has)
 
 **New**

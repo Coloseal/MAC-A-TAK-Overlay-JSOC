@@ -1,1 +1,1 @@
-Pilot display, timers, notes, tools, live corner view, shortcuts, presets and one-click updates.
+Opens the tac map at its new address, map.jsocbrm5.com. Your settings stay as they are.

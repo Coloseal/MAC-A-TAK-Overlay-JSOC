@@ -114,8 +114,20 @@ enum PilotActions {
 
 final class Settings {
     static let shared = Settings()
-    static let defaultHome = "https://jsoc-tacmap.onrender.com/"
-    static let oldHome = "https://jsoctacmap-544084018891.us-east1.run.app"
+    static let defaultHome = "https://map.jsocbrm5.com/"
+    // where the tac map used to live (anyone still on one of these is taken to the new address)
+    static let oldHosts = ["jsoc-tacmap.onrender.com", "jsoctacmap-544084018891.us-east1.run.app"]
+    // An address on one of the old hosts -> the same page (room link included) on the new one. Anything else stays as it is.
+    static func moveToNewHome(_ v: String) -> String {
+        let s = v.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard var c = URLComponents(string: s.contains("://") ? s : "https://" + s),
+              let host = c.host?.lowercased(), oldHosts.contains(host) else { return v }
+        c.scheme = "https"
+        c.host = "map.jsocbrm5.com"
+        c.port = nil
+        if c.path.isEmpty { c.path = "/" }
+        return c.string ?? defaultHome
+    }
     private let d = UserDefaults.standard
     private init() {}
 
@@ -127,10 +139,7 @@ final class Settings {
     // ---- page / browser
     var homeURL: String {
         get {
-            let v = str("homeURL", Settings.defaultHome)
-            // the tac map moved: anyone still on the old default address is taken to the new one
-            if v.trimmingCharacters(in: CharacterSet(charactersIn: "/ ")).lowercased() == Settings.oldHome { return Settings.defaultHome }
-            return v
+            return Settings.moveToNewHome(str("homeURL", Settings.defaultHome))
         }
         set { d.set(newValue, forKey: "homeURL") }
     }

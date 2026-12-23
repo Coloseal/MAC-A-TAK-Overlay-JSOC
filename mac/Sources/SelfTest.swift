@@ -367,6 +367,9 @@ final class SelfTest {
         await shot("15-live-move-mode")
         app.setLiveDrag(false)
         check("move mode off", !app.liveDrag && app.window.ignoresMouseEvents)
+        check("old map address moves to the new one", Settings.moveToNewHome("https://jsoc-tacmap.onrender.com/") == Settings.defaultHome && Settings.moveToNewHome("jsoc-tacmap.onrender.com") == Settings.defaultHome)
+        check("room link is kept", Settings.moveToNewHome("https://jsoc-tacmap.onrender.com/?room=OP-1") == "https://map.jsocbrm5.com/?room=OP-1")
+        check("other addresses are left alone", Settings.moveToNewHome("https://example.com/x?y=1") == "https://example.com/x?y=1" && Settings.moveToNewHome("https://jsoc-tacmap.onrender.com.evil.example/") == "https://jsoc-tacmap.onrender.com.evil.example/")
         s.homeURL = Settings.defaultHome
         app.lastHome = s.homeURL
         app.setLiveMini(false)
