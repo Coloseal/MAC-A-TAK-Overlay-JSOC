@@ -1,0 +1,9 @@
+2026-12-23T07:05:41Z  starting v0.2.1
+2026-12-23T07:05:42Z  emergency quit shortcut registered
+2026-12-23T07:05:42Z  ad block rules loaded
+2026-12-23T07:06:01Z  toast: TIMER 1 (0:02) is up
+2026-12-23T07:06:04Z  toast: Layout saved as preset 1
+2026-12-23T07:06:04Z  toast: Preset 1 applied
+2026-12-23T07:06:04Z  toast: Transparency 85%
+2026-12-23T07:06:30Z  toast: self-test
+2026-12-23T07:06:31Z  quit
